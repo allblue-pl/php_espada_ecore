@@ -29,7 +29,6 @@ use Override;
  */
 class _TSettings extends TTable {
     /**
-     *
      * @param _T_TRConfig_Settings $row
      * @return _T_TRConfig_Settings
      */
@@ -38,7 +37,6 @@ class _TSettings extends TTable {
     }
 
     /**
-     *
      * @param _T_TRConfig_Settings_Insert $row
      * @return _T_TRConfig_Settings_Insert
      */
@@ -47,7 +45,6 @@ class _TSettings extends TTable {
     }
 
     /**
-     *
      * @param _T_TRConfig_Settings_Update $row
      * @return _T_TRConfig_Settings_Update
      */
@@ -56,7 +53,6 @@ class _TSettings extends TTable {
     }
 
     /**
-     *
      * @param list<_T_TRConfig_Settings> $rows
      * @return list<_T_TRConfig_Settings>
      */
@@ -65,7 +61,6 @@ class _TSettings extends TTable {
     }
 
     // /**
-    //  *
     //  * @param array|null $row
     //  * @return _T_TRConfig_Settings|null
     //  */
@@ -84,7 +79,6 @@ class _TSettings extends TTable {
     // }
 
     /**
-     *
      * @param _T_TRConfig_Settings_Variant $row
      * @return _T_TRConfig_Settings
      */

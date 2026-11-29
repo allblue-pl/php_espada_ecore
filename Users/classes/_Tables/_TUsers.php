@@ -53,7 +53,6 @@ use Override;
  */
 class _TUsers extends TTable {
     /**
-     *
      * @param _T_TRUsers_Users $row
      * @return _T_TRUsers_Users
      */
@@ -62,7 +61,6 @@ class _TUsers extends TTable {
     }
 
     /**
-     *
      * @param _T_TRUsers_Users_Insert $row
      * @return _T_TRUsers_Users_Insert
      */
@@ -71,7 +69,6 @@ class _TUsers extends TTable {
     }
 
     /**
-     *
      * @param _T_TRUsers_Users_Update $row
      * @return _T_TRUsers_Users_Update
      */
@@ -80,7 +77,6 @@ class _TUsers extends TTable {
     }
 
     /**
-     *
      * @param list<_T_TRUsers_Users> $rows
      * @return list<_T_TRUsers_Users>
      */
@@ -89,7 +85,6 @@ class _TUsers extends TTable {
     }
 
     // /**
-    //  *
     //  * @param array|null $row
     //  * @return _T_TRUsers_Users|null
     //  */
@@ -108,7 +103,6 @@ class _TUsers extends TTable {
     // }
 
     /**
-     *
      * @param _T_TRUsers_Users_Variant $row
      * @return _T_TRUsers_Users
      */

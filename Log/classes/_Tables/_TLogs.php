@@ -41,7 +41,6 @@ use Override;
  */
 class _TLogs extends TTable {
     /**
-     *
      * @param _T_TRLog_Logs $row
      * @return _T_TRLog_Logs
      */
@@ -50,7 +49,6 @@ class _TLogs extends TTable {
     }
 
     /**
-     *
      * @param _T_TRLog_Logs_Insert $row
      * @return _T_TRLog_Logs_Insert
      */
@@ -59,7 +57,6 @@ class _TLogs extends TTable {
     }
 
     /**
-     *
      * @param _T_TRLog_Logs_Update $row
      * @return _T_TRLog_Logs_Update
      */
@@ -68,7 +65,6 @@ class _TLogs extends TTable {
     }
 
     /**
-     *
      * @param list<_T_TRLog_Logs> $rows
      * @return list<_T_TRLog_Logs>
      */
@@ -77,7 +73,6 @@ class _TLogs extends TTable {
     }
 
     // /**
-    //  *
     //  * @param array|null $row
     //  * @return _T_TRLog_Logs|null
     //  */
@@ -96,7 +91,6 @@ class _TLogs extends TTable {
     // }
 
     /**
-     *
      * @param _T_TRLog_Logs_Variant $row
      * @return _T_TRLog_Logs
      */

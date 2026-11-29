@@ -45,7 +45,6 @@ use Override;
  */
 class _TTasks extends TTable {
     /**
-     *
      * @param _T_TRTasks_Tasks $row
      * @return _T_TRTasks_Tasks
      */
@@ -54,7 +53,6 @@ class _TTasks extends TTable {
     }
 
     /**
-     *
      * @param _T_TRTasks_Tasks_Insert $row
      * @return _T_TRTasks_Tasks_Insert
      */
@@ -63,7 +61,6 @@ class _TTasks extends TTable {
     }
 
     /**
-     *
      * @param _T_TRTasks_Tasks_Update $row
      * @return _T_TRTasks_Tasks_Update
      */
@@ -72,7 +69,6 @@ class _TTasks extends TTable {
     }
 
     /**
-     *
      * @param list<_T_TRTasks_Tasks> $rows
      * @return list<_T_TRTasks_Tasks>
      */
@@ -81,7 +77,6 @@ class _TTasks extends TTable {
     }
 
     // /**
-    //  *
     //  * @param array|null $row
     //  * @return _T_TRTasks_Tasks|null
     //  */
@@ -100,7 +95,6 @@ class _TTasks extends TTable {
     // }
 
     /**
-     *
      * @param _T_TRTasks_Tasks_Variant $row
      * @return _T_TRTasks_Tasks
      */

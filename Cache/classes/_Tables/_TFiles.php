@@ -37,7 +37,6 @@ use Override;
  */
 class _TFiles extends TTable {
     /**
-     *
      * @param _T_TRCache_Files $row
      * @return _T_TRCache_Files
      */
@@ -46,7 +45,6 @@ class _TFiles extends TTable {
     }
 
     /**
-     *
      * @param _T_TRCache_Files_Insert $row
      * @return _T_TRCache_Files_Insert
      */
@@ -55,7 +53,6 @@ class _TFiles extends TTable {
     }
 
     /**
-     *
      * @param _T_TRCache_Files_Update $row
      * @return _T_TRCache_Files_Update
      */
@@ -64,7 +61,6 @@ class _TFiles extends TTable {
     }
 
     /**
-     *
      * @param list<_T_TRCache_Files> $rows
      * @return list<_T_TRCache_Files>
      */
@@ -73,7 +69,6 @@ class _TFiles extends TTable {
     }
 
     // /**
-    //  *
     //  * @param array|null $row
     //  * @return _T_TRCache_Files|null
     //  */
@@ -92,7 +87,6 @@ class _TFiles extends TTable {
     // }
 
     /**
-     *
      * @param _T_TRCache_Files_Variant $row
      * @return _T_TRCache_Files
      */

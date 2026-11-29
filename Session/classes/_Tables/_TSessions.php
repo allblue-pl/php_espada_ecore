@@ -33,7 +33,6 @@ use Override;
  */
 class _TSessions extends TTable {
     /**
-     *
      * @param _T_TRSession_Sessions $row
      * @return _T_TRSession_Sessions
      */
@@ -42,7 +41,6 @@ class _TSessions extends TTable {
     }
 
     /**
-     *
      * @param _T_TRSession_Sessions_Insert $row
      * @return _T_TRSession_Sessions_Insert
      */
@@ -51,7 +49,6 @@ class _TSessions extends TTable {
     }
 
     /**
-     *
      * @param _T_TRSession_Sessions_Update $row
      * @return _T_TRSession_Sessions_Update
      */
@@ -60,7 +57,6 @@ class _TSessions extends TTable {
     }
 
     /**
-     *
      * @param list<_T_TRSession_Sessions> $rows
      * @return list<_T_TRSession_Sessions>
      */
@@ -69,7 +65,6 @@ class _TSessions extends TTable {
     }
 
     // /**
-    //  *
     //  * @param array|null $row
     //  * @return _T_TRSession_Sessions|null
     //  */
@@ -88,7 +83,6 @@ class _TSessions extends TTable {
     // }
 
     /**
-     *
      * @param _T_TRSession_Sessions_Variant $row
      * @return _T_TRSession_Sessions
      */

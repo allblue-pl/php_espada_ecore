@@ -37,7 +37,6 @@ use Override;
  */
 class _TResetPasswordHashes extends TTable {
     /**
-     *
      * @param _T_TRUsers_ResetPasswordHashes $row
      * @return _T_TRUsers_ResetPasswordHashes
      */
@@ -46,7 +45,6 @@ class _TResetPasswordHashes extends TTable {
     }
 
     /**
-     *
      * @param _T_TRUsers_ResetPasswordHashes_Insert $row
      * @return _T_TRUsers_ResetPasswordHashes_Insert
      */
@@ -55,7 +53,6 @@ class _TResetPasswordHashes extends TTable {
     }
 
     /**
-     *
      * @param _T_TRUsers_ResetPasswordHashes_Update $row
      * @return _T_TRUsers_ResetPasswordHashes_Update
      */
@@ -64,7 +61,6 @@ class _TResetPasswordHashes extends TTable {
     }
 
     /**
-     *
      * @param list<_T_TRUsers_ResetPasswordHashes> $rows
      * @return list<_T_TRUsers_ResetPasswordHashes>
      */
@@ -73,7 +69,6 @@ class _TResetPasswordHashes extends TTable {
     }
 
     // /**
-    //  *
     //  * @param array|null $row
     //  * @return _T_TRUsers_ResetPasswordHashes|null
     //  */
@@ -92,7 +87,6 @@ class _TResetPasswordHashes extends TTable {
     // }
 
     /**
-     *
      * @param _T_TRUsers_ResetPasswordHashes_Variant $row
      * @return _T_TRUsers_ResetPasswordHashes
      */

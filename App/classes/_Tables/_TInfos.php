@@ -37,7 +37,6 @@ use Override;
  */
 class _TInfos extends TTable {
     /**
-     *
      * @param _T_TRApp_Infos $row
      * @return _T_TRApp_Infos
      */
@@ -46,7 +45,6 @@ class _TInfos extends TTable {
     }
 
     /**
-     *
      * @param _T_TRApp_Infos_Insert $row
      * @return _T_TRApp_Infos_Insert
      */
@@ -55,7 +53,6 @@ class _TInfos extends TTable {
     }
 
     /**
-     *
      * @param _T_TRApp_Infos_Update $row
      * @return _T_TRApp_Infos_Update
      */
@@ -64,7 +61,6 @@ class _TInfos extends TTable {
     }
 
     /**
-     *
      * @param list<_T_TRApp_Infos> $rows
      * @return list<_T_TRApp_Infos>
      */
@@ -73,7 +69,6 @@ class _TInfos extends TTable {
     }
 
     // /**
-    //  *
     //  * @param array|null $row
     //  * @return _T_TRApp_Infos|null
     //  */
@@ -92,7 +87,6 @@ class _TInfos extends TTable {
     // }
 
     /**
-     *
      * @param _T_TRApp_Infos_Variant $row
      * @return _T_TRApp_Infos
      */
