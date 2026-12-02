@@ -9,7 +9,24 @@ use HTMLPurifier_Config;
 use HTMLPurifier_HTMLDefinition;
 
 class HHtmlStripper {
-    static public function Strip(string $html): string {
+    static public function Strip_All(string $html): string {
+        $config = HTMLPurifier_Config::createDefault();
+
+        $config->set('HTML.AllowedElements', []);
+        $config->set('HTML.AllowedAttributes', []);
+
+        // $config->set('HTML.SafeIframe', true);
+        // $config->set('URI.SafeIframeRegexp', '%^(https?:)?//(www\.youtube\.com/embed/|player\.vimeo\.com/video/)%');
+
+        // $def = $config->getHTMLDefinition(true);
+        // self::AddCustomDefs($def);
+
+        $purifier = new HTMLPurifier($config);
+
+        return $purifier->purify($html);
+    }
+
+    static public function Strip_Default(string $html): string {
         $config = HTMLPurifier_Config::createDefault();
 
         $config->set('HTML.AllowedElements', [

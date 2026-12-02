@@ -101,7 +101,7 @@ class HUsers {
 
 		$row = (new TUsers($db))->row_Where([
             [ 'Type', '=', $type ],
-			[ 'LoginHash', '=', $loginHash ],
+			[ 'LoginHash', '==', $loginHash ],
         ]);
 
 		if ($row === null) {

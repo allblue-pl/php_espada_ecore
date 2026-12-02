@@ -2,6 +2,8 @@
 defined('_ESPADA') or die(NO_ACCESS);
 
 use E, EC;
+use EC\Security\HIPValidator;
+use Override;
 
 class SBasic extends E\Site {
     private MHead $head;
@@ -18,10 +20,17 @@ class SBasic extends E\Site {
     }
 
     
+    #[Override]
     protected function _initialize(): void {
         parent::_initialize();
     }
 
+    #[Override]
+    function _load(): void {
+        HIPValidator::Validate();
+    }
+
+    #[Override]
     protected function _preDisplay(): void {
         if (EDEBUG) {
             $this->addL('debug', E\Layout::_('Basic:raw', [

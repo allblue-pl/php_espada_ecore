@@ -152,6 +152,12 @@ class MDatabase extends E\Module {
 		return $this->mysqli->commit();
 	}
 
+    /**
+     * @phpstan-impure
+     * @param bool $commit 
+     * @return mixed 
+     * @throws Exception 
+     */
 	public function transaction_Finish(bool $commit) {
         if ($this->transaction_Autocommit)
             throw new Exception("No active transaction.");
@@ -381,6 +387,9 @@ class MDatabase extends E\Module {
 	}
 
 	public function disconnect() {
+        if ($this->mysqli === null)
+            return;
+
         if (!$this->transaction_IsAutocommit())
 		    $this->transaction_Finish(false);
 		$this->mysqli->close();

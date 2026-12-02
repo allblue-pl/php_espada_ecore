@@ -2,7 +2,9 @@
 defined('_ESPADA') or die(NO_ACCESS);
 
 use E, EC;
+use EC\Security\HIPValidator;
 use EC\Text\HText;
+use Override;
 
 class SApi extends E\Site {
     private $actionName = '';
@@ -19,6 +21,12 @@ class SApi extends E\Site {
         $this->api = $api;
     }
 
+    #[Override]
+    protected function _load(): void {
+        HIPValidator::Validate();
+    }
+
+    #[Override]
     protected function _initialize(): void {
         parent::_initialize();
 
