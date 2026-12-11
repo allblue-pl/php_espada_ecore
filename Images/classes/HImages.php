@@ -19,6 +19,8 @@ class HImages {
             return imagecreatefrompng($filePath);
         if ($mime === 'image/webp')
             return imagecreatefromwebp($filePath);
+        if ($mime === 'image/avif')
+            return imagecreatefromavif($filePath);
 
         return null;
     }
@@ -34,6 +36,9 @@ class HImages {
         } else if ($ext === 'webp') {
             imagesavealpha($image, true);
             return imagewebp($image, $destFilePath, $quality);
+        } else if ($ext === 'avif') {
+            imagesavealpha($image, true);
+            return imageavif($image, $destFilePath, $quality);
         } else
             throw new \Exception('Unknown image extension.');
     }
