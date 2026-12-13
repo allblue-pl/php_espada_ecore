@@ -32,7 +32,7 @@ class HIPValidator {
 
         /* By Minute */
         $time_M = HDate::GetTime();
-        $time_M = floor($time_M / HDate::Span_Minute) * HDate::Span_Minute;
+        $time_M = (int)floor($time_M / HDate::Span_Minute) * HDate::Span_Minute;
 
         $dirName_M = HDate::Format_UTC("Y-m-d_H-i", $time_M);
         $dirPath_M = E\Path::Data("Security", "visits/{$dirName_M}");
@@ -47,7 +47,7 @@ class HIPValidator {
 
         /* By Hour */
         $time_H = HDate::GetTime();
-        $time_H = floor($time_H / HDate::Span_Hour) * HDate::Span_Hour;
+        $time_H = (int)floor($time_H / HDate::Span_Hour) * HDate::Span_Hour;
 
         $dirName_H = HDate::Format_UTC("Y-m-d_H", $time_H);
         $dirPath_H = E\Path::Data("Security", "visits/{$dirName_H}");
@@ -97,7 +97,7 @@ class HIPValidator {
 
     static function IP_IsInList(string $ip, string $listedIP): bool {
         $listedIp_Arr = explode("-", $listedIP);
-        if (count($listedIp_Arr))
+        if (count($listedIp_Arr) === 1)
             return $ip === $listedIP;
 
         $startIP = $listedIp_Arr[0];

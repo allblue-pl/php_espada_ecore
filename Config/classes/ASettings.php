@@ -9,6 +9,7 @@ use EC\Database\MDatabase;
 use EC\Images\HImages;
 use EC\Text\HText;
 use EC\Upload\HUpload;
+use Exception;
 
 class ASettings extends EC\Api\AUser {
     private MDatabase $db;
@@ -63,14 +64,15 @@ class ASettings extends EC\Api\AUser {
         }
 
         foreach ($args->get("settings") as $name => $value) {
-            if (!HConfig::DB_Set($this->db, $name, $value)) {
+            try {
+                HConfig::DB_Set($this->db, $name, $value);
+            } catch (Exception $e) {
                 $this->db->transaction_Finish(false);
                 return CResult::Failure('Cannot update settings.');
             }
         }
 
-        if (!$this->db->transaction_Finish($this->db))
-            return CResult::Failure('Cannot commit.');
+        $this->db->transaction_Finish(true);
 
         return CResult::Success(HText::_('Config:Successes_UpdatedSetting'));
     }

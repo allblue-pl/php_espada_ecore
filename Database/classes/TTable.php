@@ -182,29 +182,29 @@ class TTable {
         return $this->count($groupExtension);
     }
 
-    public function delete($query_extension = '') {
+    public function delete($query_extension = ''): void {
         $query = 'DELETE ' . $this->db->quote($this->alias) . ' FROM ' .
                 $this->getQuery_From();
 
         if ($query_extension !== '')
             $query .= ' ' . $query_extension;
 
-        return $this->db->query_Execute($query);
+        $this->db->query_Execute($query);
     }
 
-    public function delete_ByColumn($colName, $colValue) {
-        return $this->delete_Where([
+    public function delete_ByColumn($colName, $colValue): void {
+        $this->delete_Where([
             [ $colName, '=', $colValue ]
         ]);
     }
 
-    public function delete_ById($id) {
-        return $this->delete_Where([
+    public function delete_ById($id): void {
+        $this->delete_Where([
             [ 'Id', '=', $id ]
         ]);
     }
 
-    public function delete_ByPKs(array $keys) {
+    public function delete_ByPKs(array $keys): void {
         $where = [];
         if (count($keys) !== count($this->primaryKeys)) {
             throw new \Exception('Keys do not match primary keys: ' . 
@@ -217,14 +217,14 @@ class TTable {
             
         $where[] = $keys_Where;
 
-        return $this->delete_Where($where);
+        $this->delete_Where($where);
     }
 
-    public function delete_Where($conditions) {
+    public function delete_Where($conditions): void {
         if (count($conditions) === 0)
-            return true;
+            return;
 
-        return $this->delete('WHERE ' . $this->getQuery_Conditions($conditions));
+        $this->delete('WHERE ' . $this->getQuery_Conditions($conditions));
     }
 
     public function escapeColumnValue(string $columnName, $value) {
@@ -407,11 +407,11 @@ class TTable {
         return array_key_exists($columnName, $this->columns);
     }
 
-    public function insert(array $rows, bool $updateColumns = true) {
+    public function insert(array $rows, bool $updateColumns = true): void {
         $this->checkColumns();
 
         if (count($rows) === 0)
-            return true;
+            return;
 
         /* Column Names */
         $columnNames = $this->getColumnNames(true);
@@ -449,7 +449,7 @@ class TTable {
 
         $this->lastInsertedId = $this->db->getLastInsertedId();
 
-        return $this->db->query_Execute($query);
+        $this->db->query_Execute($query);
     }
 
     public function parseColumnValue($columnName, $value) {
@@ -920,11 +920,11 @@ class TTable {
         return $this->stripRow($row, true);
     }
 
-    public function update(array $rows, bool $ignoreNotExistingColumns = false) {
+    public function update(array $rows, bool $ignoreNotExistingColumns = false): void {
         $this->checkColumns();
 
         if (count($rows) === 0)
-            return true;
+            return;
 
         $rows = array_values($rows);
 
@@ -1096,8 +1096,7 @@ class TTable {
 
             // echo $update_Query;
 
-            if (!$this->db->query_Execute($update_Query))
-                throw new \Exception("Cannot update rows.");
+            $this->db->query_Execute($update_Query);
         }
         
         /* Insert */
@@ -1135,8 +1134,7 @@ class TTable {
 
             // echo $insert_Query;
 
-            if (!$this->db->query_Execute($insert_Query))
-                throw new \Exception("Cannot insert rows.");
+            $this->db->query_Execute($insert_Query);
 
             $affectedRowsCount = $this->db->getAffectedRows();
             $rows_Insert_Count = count($rows_Insert_Part);
@@ -1160,15 +1158,11 @@ class TTable {
         if ($rowsInserted !== count($rows_Insert))
             throw new \Exception("'rowsInserted' does not equal 'rows_Insert'.");
 
-        if ($localTransaction) {
-            if (!$this->db->transaction_Finish(true))
-                throw new \Exception('Cannot autocommit.');
-        }
-
-        return true;
+        if ($localTransaction)
+            $this->db->transaction_Finish(true);
     }
 
-    public function update_ByColumns($rows, $whenColumns) {
+    public function update_ByColumns($rows, $whenColumns): void {
         $existing_Conditions = [];
         for ($i = 0; $i < count($rows); $i++) {
             $row = $rows[$i];
@@ -1211,10 +1205,10 @@ class TTable {
                 $update_Rows[] = $row;
         }
 
-        return $this->update($update_Rows);
+        $this->update($update_Rows);
     }
 
-    public function update_Where($values, $where_conditions = []) {
+    public function update_Where($values, $where_conditions = []): void {
         $this->checkColumns();
 
         $db_sets = [];
@@ -1232,7 +1226,7 @@ class TTable {
         if ($where !== '')
             $query .= ' WHERE ' . $where;
 
-        return $this->db->query_Execute($query);
+        $this->db->query_Execute($query);
     }
 
     /**

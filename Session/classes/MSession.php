@@ -4,6 +4,7 @@ defined('_ESPADA') or die(NO_ACCESS);
 use E, EC;
 use EC\Config\HConfig;
 use EC\Database\MDatabase;
+use Exception;
 
 class MSession extends E\Module {
     private MDatabase $db;
@@ -28,8 +29,42 @@ class MSession extends E\Module {
         session_set_save_handler($this->sessionHandler);
 	}
 
+    public function setLifetime(int $lifetime): void {
+        if (session_status() === PHP_SESSION_ACTIVE)
+            session_write_close();
+        
+        session_start([
+            'gc_maxlifetime'  => $lifetime,
+            'cookie_lifetime' => $lifetime,
+            'cookie_secure'   => true,
+            'cookie_httponly' => true,
+            'cookie_samesite' => 'Lax',
+        ]);
+
+        session_regenerate_id(true);
+
+        $_SESSION['_lifetime'] = $lifetime;
+    }
+
 	protected function _preInitialize(E\Site $site): void {
-		session_start();
+		session_start([
+            'gc_maxlifetime'  => 0,
+            'cookie_lifetime' => 0,
+            'cookie_secure'   => true,
+            'cookie_httponly' => true,
+            'cookie_samesite' => 'Lax',
+        ]);
+
+        if (!empty($_SESSION['_lifetime'])) {
+            setcookie(session_name(), session_id(), [
+                'expires'  => time() + $_SESSION["_lifetime"],
+                'path'     => ini_get('session.cookie_path'),
+                'domain'   => ini_get('session.cookie_domain'),
+                'secure'   => true,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
+        }
 	}
 
 	protected function _postInitialize(E\Site $site): void {
@@ -114,10 +149,13 @@ class MSession extends E\Module {
         if (!$this->db->isConnected())
             return true;
 
-        if (!(new TSessions($this->db))->delete_Where([
-            [ 'Id', '=', $id ],
-                ]))
+        try {
+            (new TSessions($this->db))->delete_Where([
+                [ 'Id', '=', $id ],
+            ]);
+        } catch (Exception $e) {
             return false;
+        }
         
         return true;
     }
@@ -126,10 +164,13 @@ class MSession extends E\Module {
         if (!$this->db->isConnected())
             return true;
 
-        if (!(new TSessions($this->db))->delete_Where([
-            [ 'Access', '<', $max ],
-                ]))
+        try {
+            (new TSessions($this->db))->delete_Where([
+                [ 'Access', '<', $max ],
+            ]);
+        } catch (Exception $e) {
             return false;
+        }
         
         return true;
     }
@@ -156,12 +197,15 @@ class MSession extends E\Module {
         if (!$this->db->isConnected())
             return true;
 
-        if (!(new TSessions($this->db))->update([[
-            'Id' => $id,
-            'Data' => $data,
-            'Access' => time(),
-                ]]))
+        try {
+            (new TSessions($this->db))->update([[
+                'Id' => $id,
+                'Data' => $data,
+                'Access' => time(),
+            ]]);
+        } catch (Exception $e) {
             return false;
+        }
         
         return true;
     }

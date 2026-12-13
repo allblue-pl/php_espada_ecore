@@ -95,16 +95,16 @@ class CTask {
         $this->requiresUpdate = true;
     }
 
-    public function update(MDatabase $db) {
+    public function update(MDatabase $db): void {
         if (!$this->requiresUpdate && !$this->isNew())
-            return true;
+            return;
 
         /* Create */
         if ($this->isNew()) {
             if ($this->isDestroyed())
-                return true;
+                return;
 
-            return (new TTasks($db))->update([[
+            (new TTasks($db))->update([[
                 'Hash' => $this->hash,
                 'User_Id' => $this->userId,
                 'DateTime' => time(),
@@ -112,21 +112,23 @@ class CTask {
                 'Info' => $this->info,
                 'Data' => $this->data
             ]]);
+            return;
         }
 
         if (!$this->requiresUpdate)
-            return true;
+            return;
 
         /* Delete */
         if ($this->isDestroyed()) {
-            return (new TTasks($db))->delete_Where([
+            (new TTasks($db))->delete_Where([
                 [ 'Hash', '=', $this->hash ],
                 [ 'User_Id', '=', $this->userId ],
             ]);
+            return;
         }
 
         /* Update */
-        return (new TTasks($db))->update_Where([
+        (new TTasks($db))->update_Where([
             'Finished' => $this->finished,
             'Info' => $this->info,
             'Data' => $this->data

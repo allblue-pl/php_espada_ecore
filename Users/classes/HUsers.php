@@ -9,6 +9,7 @@ use EC\ELibs\MELibs;
 use EC\Hash\HHash;
 use EC\Strings\HStrings;
 use EC\Text\HText;
+use Exception;
 
 class HUsers {
     const Exists_Login  = 1;
@@ -25,7 +26,7 @@ class HUsers {
 
 
 	static public function Activate(MDatabase $db, $userId, bool $active,
-            &$existingActiveUserId = null) {
+            &$existingActiveUserId = null): bool {
         $rUser = (new TUsers($db))->row_ByPKs([ $userId ]);
         if ($rUser === null)    
             throw new \Exception('User does not exist.');
@@ -36,20 +37,32 @@ class HUsers {
                 return false;
         }
 
-		return (new TUsers($db))->update_Where([ 
-            'Active' => $active,
-        ], [
-            [ 'Id', '=', $userId ]
-        ]);
+        try {
+            (new TUsers($db))->update_Where([ 
+                'Active' => $active,
+            ], [
+                [ 'Id', '=', $userId ]
+            ]);
+        } catch (Exception $e) {
+            return false;
+        }
+
+        return true;
 	}
 
 	static public function ChangePassword(MDatabase $db, $userId,
-			$newPassword) {
+			$newPassword): bool {
 		$newPassword_Hash = self::GetPasswordHash($newPassword);
 
-		return (new TUsers($db))->update_Where(
-			[ 'PasswordHash' => $newPassword_Hash ],
-			[[ 'Id', '=', $userId ]]);
+		try {
+            (new TUsers($db))->update_Where(
+                [ 'PasswordHash' => $newPassword_Hash ],
+                [[ 'Id', '=', $userId ]]);
+        } catch (Exception $e) {
+            return false;
+        }
+
+        return true;
 	}
 
     static public function CheckEmailHash($email, $emailHash) {
@@ -128,7 +141,7 @@ class HUsers {
 			'id' => $row['Id'],
 			'login' => $login,
 			'groups' => $row['Groups'],
-			'permissions' => $row['Groups_Permissions']
+			'permissions' => $row['Groups_Permissions'],
 		];
 	}
 
@@ -152,8 +165,14 @@ class HUsers {
 		return true;
 	}
 
-    static public function Delete(MDatabase $db, $userId) {
-        return (new TUsers($db))->delete_ById($userId);
+    static public function Delete(MDatabase $db, $userId): bool {
+        try {
+            (new TUsers($db))->delete_ById($userId);
+        } catch (Exception $e) {
+            return false;
+        }
+
+        return true;
     }
 
     static public function Exists(MDatabase $db, int $type, string $login, 
@@ -299,19 +318,25 @@ class HUsers {
     }
 
     static public function ResetPassword_CreateHash(MDatabase $db, 
-            float $userId, string &$hash) {
+            float $userId, string &$hash): bool {
         $hash = HHash::Generate(128);
 
         (new TResetPasswordHashes($db))->delete_Where([
             [ 'DateTime', '<', time() - HDate::Span_Day ],
         ]);
 
-        return (new TResetPasswordHashes($db))->update([[
-            'Id' => null,
-            'User_Id' => $userId,
-            'DateTime' => time(),
-            'Hash' => $hash,
-        ]]);
+        try {
+            (new TResetPasswordHashes($db))->update([[
+                'Id' => null,
+                'User_Id' => $userId,
+                'DateTime' => time(),
+                'Hash' => $hash,
+            ]]);
+        } catch (Exception $e) {
+            return false;
+        }
+
+        return true;
     }
 
     static public function Update(MDatabase $db, int $type, int|null &$id, 
@@ -346,11 +371,15 @@ class HUsers {
             $row['Confirmed'] = $confirmed ? true : false;
 
         $tUsers = new TUsers($db);
-		$result = $tUsers->update([ $row ]);
-        if ($result && $id === null)
-            $id = $tUsers->getLastInsertedId();
 
-        return $result;;
+        try {
+		    $tUsers->update([ $row ]);
+        } catch (Exception $e) {
+            return false;
+        }
+
+        if ($id === null)
+            $id = $tUsers->getLastInsertedId();
     }
     
     static public function ValidateEmail(MDatabase $db, $userType, 

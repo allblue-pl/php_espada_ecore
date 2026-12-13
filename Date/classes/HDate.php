@@ -20,7 +20,7 @@ class HDate {
 
     static private $TimeZone = null;
 
-    static public function ExcelToTime(string $str): int|null {
+    static public function ExcelToTime(string|null $str): int|null {
         if ($str === null || $str === '')
             return null;
 
@@ -47,7 +47,7 @@ class HDate {
         if ($time === null)
             $time = self::GetTime();
 
-        $time  = floor($time / self::Span_Day) * self::Span_Day;
+        $time  = (int)floor($time / self::Span_Day) * self::Span_Day;
 
         return $time;
     }
@@ -68,11 +68,11 @@ class HDate {
 
     static public function GetDayOfWeek(int|null $time = null): int {
         $time = $time === null ? self::GetTime() : $time;
-        return gmdate('N', $time + self::GetUTCOffset_Time($time)) - 1;
+        return intval(gmdate('N', $time + self::GetUTCOffset_Time($time))) - 1;
     }
 
     static public function GetDayOfWeek_UTC(int|null $time = null): int {
-        return gmdate('N', $time === null ? self::GetTime() : $time) - 1;
+        return intval(gmdate('N', $time === null ? self::GetTime() : $time)) - 1;
     }
 
     static public function GetMonthNr(int|null $time = null): int {
@@ -248,21 +248,21 @@ class HDate {
     }
 
     static public function Round_Day(int $time): int {
-        return floor($time / self::Span_Day) * self::Span_Day;
+        return (int)floor($time / self::Span_Day) * self::Span_Day;
     }
 
     static public function SetTimeZone(string $timeZoneName): void {
         self::$TimeZone = new \DateTimeZone($timeZoneName);
     }
 
-    static public function StrToTime(string $str): int|null {
+    static public function StrToTime(string|null $str): int|null {
         if ($str === null || $str === '')
             return null;
 
         return strtotime($str . ' UTC');
     }
 
-    static public function StrToTime_RelNeg(string $str): int|null {
+    static public function StrToTime_RelNeg(string|null $str): int|null {
         if ($str === null || $str === '')
             return null;
 

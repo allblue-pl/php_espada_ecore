@@ -33,17 +33,15 @@ class HConfig {
         return $row['Value'];
     }
 
-    static public function DB_Set(MDatabase $db, $name, $value) {
+    static public function DB_Set(MDatabase $db, $name, $value): void {
         $table = new TSettings($db);
 
-        if (!$table->update([[
+        $table->update([[
             'Name' => $name,
             'Value' =>  $value,
-                ]]))
-            return false;
+        ]]);
 
         HConfig::$DBCache[$name] = $value;
-        return true;
     }
 
     static public function Get($packageName, $propertyName, $default_value = null) {

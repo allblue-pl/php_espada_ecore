@@ -23,7 +23,7 @@ class HApp {
         return $info_row;
     }
 
-    static public function CreateAppInfo(MDatabase $db, $userId, $data = []) {
+    static public function CreateAppInfo(MDatabase $db, $userId, $data = []): array {
         if ($db->transaction_IsAutocommit())
             throw new \Exception('Transaction required.');
 
@@ -31,13 +31,12 @@ class HApp {
 
         $authentication_hash = HHash::Generate(256);
 
-        if (!($table->update([[
+        $table->update([[
             'Id' => null,
             'User_Id' => $userId,
             'AuthenticationHash' => HHash::GetPassword($authentication_hash),
             'Data' => (Object)$data,
-                ]])))
-            return null;
+        ]]);
 
         return [
             'id' => $table->getLastInsertedId(),

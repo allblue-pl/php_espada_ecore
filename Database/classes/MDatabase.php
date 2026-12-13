@@ -155,10 +155,9 @@ class MDatabase extends E\Module {
     /**
      * @phpstan-impure
      * @param bool $commit 
-     * @return mixed 
      * @throws Exception 
      */
-	public function transaction_Finish(bool $commit) {
+	public function transaction_Finish(bool $commit): void {
         if ($this->transaction_Autocommit)
             throw new Exception("No active transaction.");
 
@@ -172,7 +171,8 @@ class MDatabase extends E\Module {
 		$this->mysqli->autocommit(true);
 		$this->transaction_Autocommit = true;
 
-		return $result;
+        if (!$result)
+		    throw new Exception("Cannot commit.");
 	}
 
 	public function transaction_Rollback() {
@@ -302,7 +302,7 @@ class MDatabase extends E\Module {
 				$this->mysqli->error);
 	}
 
-	public function query_Execute($query) {
+	public function query_Execute(string $query): void {
 		$this->requirePreInitialize();
 
 		$this->lastQuery = $query;
@@ -322,14 +322,18 @@ class MDatabase extends E\Module {
                     }
                 }
 
-                return $result == 1;
+                if ($result === true)
+                    return;
+
+                throw new \Exception('Database error: ' . $query . 
+                        " -> Cannot execute query: " . $this->getError());    
             }
         } catch (\Exception $e) {
-            throw new \Exception('Database error: ' . $query . ' # ' .
+            throw new \Exception('Database error: ' . $query . ' -> ' .
                     $e->getMessage());    
         }
 
-		throw new \Exception('Database error: ' . $query . ' # ' .
+		throw new \Exception('Database error: ' . $query . ' -> ' .
 				$this->mysqli->error);
 
 		// return false;

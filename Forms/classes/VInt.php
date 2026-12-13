@@ -26,23 +26,23 @@ class VInt extends Forms\VField {
             $this->error(HText::_('Forms:fields.int_NotANumber'));
         else {
             $value = intval($value);
-            if (!is_int($value))
-                $this->error(HText::_('Forms:fields.int_NotAnInt'));
-            else {
-                if ($args['minValue'] !== null) {
-                    if ($value < $args['minValue']) {
-                        $this->error(HText::_(
-                                'Forms:fields.int_BelowMin', [ $args['minValue'] ]));
-                    }
-                }
-
-                if ($args['maxValue']) {
-                    if ($value > $args['maxValue']) {
-                        $this->error(HText::_(
-                                'Forms:fields.int_AboveMax', [ $args['maxValue'] ]));
-                    }
+            // if (!is_int($value))
+            //     $this->error(HText::_('Forms:fields.int_NotAnInt'));
+        // else {
+            if ($args['minValue'] !== null) {
+                if ($value < $args['minValue']) {
+                    $this->error(HText::_(
+                            'Forms:fields.int_BelowMin', [ $args['minValue'] ]));
                 }
             }
+
+            if ($args['maxValue']) {
+                if ($value > $args['maxValue']) {
+                    $this->error(HText::_(
+                            'Forms:fields.int_AboveMax', [ $args['maxValue'] ]));
+                }
+            }
+            // }
         }
     }
 

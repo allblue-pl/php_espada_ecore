@@ -26,18 +26,17 @@ class MCache extends E\Module {
         return self::Dir;
     }
 
-    public function newFile(?int $userId = null, int $expires = 60 * 60) {
+    public function newFile(int|null $userId = null, int $expires = 60 * 60): CFile {
         $this->requirePreInitialize();
 
         $fileHash = HHash::Generate(128);
 
-        if (!$this->filesTable->update([[
+        $this->filesTable->update([[
             'Id' => null,
             'Hash' => $fileHash,
             'User_Id' => $userId,
             'Expires' => time() + $expires
-                ]]))
-            return null;
+        ]]);
         $fileId = $this->filesTable->getLastInsertedId();
 
         return new CFile($this, $fileId, $userId, $fileHash);

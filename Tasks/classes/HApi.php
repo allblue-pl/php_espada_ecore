@@ -28,16 +28,16 @@ class HApi {
         return $task;
     }
 
-    static public function Update(MDatabase $db, CTask $task, $task_arg) {
+    static public function Update(MDatabase $db, CTask $task, $task_arg): void {
         if (!self::ValidateArg($task_arg, $error))
-            return null;
+            return;
 
         if ($task->isFinished()) {
             if ($task_arg['destroyOnFinish'])
                 $task->destroy();
         }
 
-        return $task->update($db);
+        $task->update($db);
     }
 
 
