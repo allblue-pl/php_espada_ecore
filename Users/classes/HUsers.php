@@ -165,14 +165,8 @@ class HUsers {
 		return true;
 	}
 
-    static public function Delete(MDatabase $db, $userId): bool {
-        try {
-            (new TUsers($db))->delete_ById($userId);
-        } catch (Exception $e) {
-            return false;
-        }
-
-        return true;
+    static public function Delete(MDatabase $db, $userId): void {
+        (new TUsers($db))->delete_ById($userId);
     }
 
     static public function Exists(MDatabase $db, int $type, string $login, 
@@ -342,7 +336,7 @@ class HUsers {
     static public function Update(MDatabase $db, int $type, int|null &$id, 
             string|null $login = null, string|null $email = null, 
             string|null $password = null, array|null $groups = null, 
-            bool|null $confirmed = null, bool|null $active = null) {
+            bool|null $confirmed = null, bool|null $active = null): void {
         $row = [
             'Id' => $id,
             'Type' => $type,
@@ -372,11 +366,7 @@ class HUsers {
 
         $tUsers = new TUsers($db);
 
-        try {
-		    $tUsers->update([ $row ]);
-        } catch (Exception $e) {
-            return false;
-        }
+        $tUsers->update([ $row ]);
 
         if ($id === null)
             $id = $tUsers->getLastInsertedId();
