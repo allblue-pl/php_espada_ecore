@@ -17,7 +17,7 @@ class HUsers {
 
 	const HashRounds_Default = 12;
 
-	const Password_MinCharacters = 12;
+	const Password_MinCharacters = 16;
 
     const LogInError_UserDoesNotExist   = 0;
     const LogInError_UserNotActive      = 1;
@@ -127,6 +127,19 @@ class HUsers {
 			return null;
         }
 
+        if (password_needs_rehash($row["PasswordHash"], PASSWORD_ARGON2ID)) {
+            $newPasswordHash = self::GetPasswordHash($password);
+
+            try {
+                (new TUsers($db))->update_Where(
+                    [ 'PasswordHash' => $newPasswordHash ],
+                    [[ 'Id', '=', $row["Id"] ]]);
+            } catch (Exception $e) {
+                if (EDEBUG)
+                    throw $e;
+            }
+        }
+
         if (!$row['Active']) {
             $errorCode = self::LogInError_UserNotActive;
             return null;
@@ -143,10 +156,6 @@ class HUsers {
 			'groups' => $row['Groups'],
 			'permissions' => $row['Groups_Permissions'],
 		];
-	}
-
-	static public function CheckPasswordHash($password, $password_hash) {
-		return HHash::CheckPassword($password, $password_hash);
 	}
 
 	static public function CheckPasswordStrength($password) {
@@ -298,13 +307,11 @@ class HUsers {
                 self::HashRounds_Default);
     }
 
-    static public function GetPasswordHash($password, $hashRounds = null) {
-        $hashRounds = $hashRounds === null ? self::GetHashRounds() : $hashRounds;
-
-        return HHash::GetPassword($password, self::GetHashRounds());
+    static public function GetPasswordHash(string $password): string {
+        return HHash::GetPassword(HHash::Salt() . $password);
     }
 
-    static public function InitSPK(MELibs $eLibs, $userApiUri) {
+    static public function InitSPK(MELibs $eLibs, string $userApiUri) {
         $eLibs->addTranslations('Users');
         $eLibs->setField('eUsers', [
             'userApiUri' => $userApiUri,

@@ -15,12 +15,16 @@ class HHash {
 	}
 
 	static public function GetPassword($password, $hash_rounds = 12) {
-		$options = [ 'cost' => $hash_rounds ];
-		return password_hash($password, PASSWORD_BCRYPT, $options);
+		$options = [
+            'memory_cost' => 65536, // 64 MB
+            'time_cost'   => 4,     // 4 iterations
+            'threads'     => 1,     // 1 thread
+        ];
+		return password_hash($password, PASSWORD_ARGON2ID, $options);
 	}
 
 	static public function CheckPassword($password, $password_hash) {
-		return password_verify($password, $password_hash);
+		return password_verify(self::Salt() . $password, $password_hash);
 	}
 
 	static public function Generate($length) {
